@@ -1,0 +1,13 @@
+# KoraZocker proxy pool — one proxy per line.
+# Every guest ID can ride a different IP. Empty file = direct IP.
+# Formats accepted:
+#   host:port
+#   host:port:user:pass
+#   user:pass@host:port
+#   http://user:pass@host:port
+#   socks5://user:pass@host:port        (needs PySocks, already in requirements)
+#
+# Example:
+# 103.145.210.10:8080
+# 45.118.22.9:3128:koraz:pass123
+# user:pass@92.113.4.77:8000

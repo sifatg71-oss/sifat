@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0506">
+<title>QURA XITERS GLORY — Login &amp; Register</title>
+<link rel="icon" href="/assets/qura-xiters-logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg:#0a0506;--card:#170a0c;--card2:#0f0708;--line:#5b1c22;--line2:#8a2028;
+  --gold:#ff2d3f;--gold2:#ffd0d4;--amber:#ff2d3f;--green:#34d399;--red:#ff5a5f;--cyan:#ff7a5c;
+  --tg-blue:#24A1DE;--tg-blue2:#0088cc;
+  --text:#ffecee;--dim:#d9b8bc;--muted:#a87f83;
+  --logo-url:url('/assets/qura-xiters-logo.png');
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,sans-serif}
+
+html,body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(180,30,40,.28),transparent 48%),
+    radial-gradient(ellipse at 85% 90%,rgba(255,45,63,.08),transparent 45%),
+    var(--bg);
+  color:var(--text);display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.auth-box{
+  width:100%;max-width:415px;
+  background:linear-gradient(155deg,#1e0c10,#120709);
+  border:1px solid var(--line2);border-radius:20px;padding:30px 26px;
+  box-shadow:0 30px 80px rgba(0,0,0,.92);
+  animation:cardPop .45s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes cardPop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.brand-ic{
+  width:56px;height:56px;border-radius:14px;border:2px solid var(--gold);
+  background:#0a0506;overflow:hidden;box-shadow:0 0 26px rgba(255,45,63,.32);flex-shrink:0;
+  animation:floatLogo 3.4s ease-in-out infinite;
+}
+.brand-ic img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.brand-title{font-family:Orbitron,sans-serif;font-size:18px;font-weight:900;letter-spacing:1.4px;color:var(--gold2)}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.8px;text-transform:uppercase;font-weight:800;margin-top:3px}
+
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  background:#0b0607;border:1px solid var(--line);border-radius:12px;padding:5px;margin-bottom:20px
+}
+.tab-btn{
+  padding:10px;border:0;border-radius:9px;background:transparent;color:var(--dim);
+  font-size:12px;font-weight:800;letter-spacing:.6px;transition:all .2s ease
+}
+.tab-btn:hover{color:var(--gold2)}
+.tab-btn.active{
+  background:linear-gradient(100deg,var(--gold2),var(--amber));
+  color:#1e0c10;font-weight:900;box-shadow:0 4px 14px rgba(255,90,60,.3)
+}
+
+.form-pane{display:none}
+.form-pane.active{display:block;animation:fadePane .25s ease}
+@keyframes fadePane{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+.field{position:relative;margin-bottom:13px}
+.field label{
+  display:block;font-size:10px;color:var(--dim);font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:6px
+}
+.input-wrap{position:relative}
+.input-wrap i.prefix{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:13px
+}
+.input-wrap input{
+  width:100%;padding:13px 42px 13px 40px;border-radius:11px;
+  border:1px solid #601820;background:#0b0607;color:var(--text);
+  font-size:13.5px;outline:none;transition:border-color .18s,box-shadow .18s
+}
+.input-wrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,45,63,.14)}
+.toggle-pw{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;border:0;background:transparent;color:var(--dim);
+  display:grid;place-items:center
+}
+
+.submit-btn{
+  position:relative;overflow:hidden;
+  width:100%;padding:14px;border:1px solid #ffd0d4;border-radius:11px;
+  background:linear-gradient(100deg,var(--gold2),var(--amber));
+  color:#1e0c10;font-size:12.5px;font-weight:900;letter-spacing:1.4px;
+  text-transform:uppercase;display:flex;align-items:center;
+  justify-content:center;gap:8px;margin-top:6px;
+  transition:transform .18s,box-shadow .22s,filter .18s;
+}
+.submit-btn::after,.tg-btn::after{
+  content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);
+  transform:skewX(-22deg);transition:left .5s ease;pointer-events:none;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,45,63,.36);filter:brightness(1.04)}
+.submit-btn:hover::after,.tg-btn:hover::after{left:140%}
+.submit-btn:active,.tg-btn:active{transform:translateY(0) scale(.98)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+/* Big Blue Telegram Channel Button */
+.tg-section{margin-top:16px}
+.tg-btn{
+  position:relative;overflow:hidden;
+  width:100%;padding:14px 16px;border-radius:12px;
+  background:linear-gradient(115deg,var(--tg-blue),var(--tg-blue2));
+  border:1px solid rgba(255,122,122,.55);
+  color:#ffffff;text-decoration:none;
+  font-family:Orbitron,Inter,sans-serif;font-size:14.5px;font-weight:900;
+  letter-spacing:1.5px;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 8px 26px rgba(36,161,222,.36);
+  transition:transform .18s ease,box-shadow .22s ease,filter .18s ease;
+}
+.tg-btn i{font-size:20px;filter:drop-shadow(0 0 6px rgba(255,255,255,.45))}
+.tg-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 32px rgba(36,161,222,.58);
+  filter:brightness(1.06);
+}
+
+.device-note{
+  margin-top:10px;text-align:center;font:700 10.5px JetBrains Mono,monospace;
+  color:var(--muted);letter-spacing:.3px;
+}
+
+.msg{
+  margin-top:12px;padding:10px 12px;border-radius:10px;
+  font-size:12px;font-weight:700;display:none;text-align:center
+}
+.msg.err{display:block;background:rgba(255,90,95,.12);border:1px solid rgba(255,90,95,.38);color:#ff8b79}
+.msg.ok{display:block;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.38);color:var(--green)}
+
+.foot-links{
+  margin-top:16px;padding-top:14px;border-top:1px solid #3a1116;
+  display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted)
+}
+.foot-links a{color:var(--gold);text-decoration:none;font-weight:700;transition:color .16s}
+.foot-links a:hover{color:var(--gold2);text-decoration:underline}
+
+/* QURA XITERS GLORY mobile viewport + natural page scrolling */
+html{
+  min-height:100%;
+  width:100%;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-y;
+}
+img,svg,video,canvas{max-width:100%}
+button,a{touch-action:manipulation}
+@media (max-width: 760px), (pointer:coarse){
+  html,body{overflow-x:hidden}
+  body{animation:none !important; transform:none !important}
+  .wrap,.shell,.container{width:100%;max-width:100%;min-width:0}
+  .scroll,.logs,.account-list,.guild-indexer-list{
+    max-height:none !important;
+    overflow:visible !important;
+    -webkit-overflow-scrolling:touch;
+  }
+  .topbar,.top,.tb-right,.actions{flex-wrap:wrap}
+  input,select,textarea{font-size:16px}
+}
+@supports(padding: max(0px)){
+  body{
+    padding-left:max(0px, env(safe-area-inset-left));
+    padding-right:max(0px, env(safe-area-inset-right));
+  }
+}
+
+
+@media (max-width:520px){
+  html,body{display:block}
+  body{padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom))}
+  .auth-box{margin:0 auto;max-width:440px;padding:24px 18px}
+}
+@media (max-height:620px) and (pointer:coarse){
+  html,body{display:block}
+  body{padding-top:12px;padding-bottom:12px}
+  .auth-box{margin:0 auto}
+}
+
+</style>
+</head>
+<body>
+<div class="auth-box">
+  <div class="brand">
+    <div class="brand-ic"><img src="/assets/qura-xiters-logo.png" alt="QURA XITERS GLORY"></div>
+    <div>
+      <div class="brand-title">QURA XITERS GLORY</div>
+      <div class="brand-sub">QURA XITERS GLORY Bot Hub</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" type="button" onclick="switchAuthTab('login', this)">Login</button>
+    <button class="tab-btn" type="button" onclick="switchAuthTab('register', this)">Register</button>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <form class="form-pane active" id="pane-login" onsubmit="handleLogin(event)">
+    <div class="field">
+      <label for="l-user">Username</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-user prefix"></i>
+        <input id="l-user" type="text" placeholder="Enter your username" autocomplete="username" required>
+      </div>
+    </div>
+    <div class="field">
+      <label for="l-pass">Password</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-lock prefix"></i>
+        <input id="l-pass" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <button class="toggle-pw" type="button" onclick="togglePw('l-pass', this)"><i class="fa-solid fa-eye"></i></button>
+      </div>
+    </div>
+    <button class="submit-btn" id="l-btn" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+    <div class="msg" id="l-msg"></div>
+  </form>
+
+  <!-- REGISTER FORM -->
+  <form class="form-pane" id="pane-register" onsubmit="handleRegister(event)">
+    <div class="field">
+      <label for="r-user">Username</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-user-plus prefix"></i>
+        <input id="r-user" type="text" placeholder="Choose username (min 3 chars)" autocomplete="username" required>
+      </div>
+    </div>
+    <div class="field">
+      <label for="r-pass">Password</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-lock prefix"></i>
+        <input id="r-pass" type="password" placeholder="Choose password (min 4 chars)" autocomplete="new-password" required>
+        <button class="toggle-pw" type="button" onclick="togglePw('r-pass', this)"><i class="fa-solid fa-eye"></i></button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="r-confirm">Confirm Password</label>
+      <div class="input-wrap">
+        <i class="fa-solid fa-shield-halved prefix"></i>
+        <input id="r-confirm" type="password" placeholder="Repeat password" autocomplete="new-password" required>
+      </div>
+    </div>
+    <button class="submit-btn" id="r-btn" type="submit"><i class="fa-solid fa-crown"></i> Create Account (12 Credits)</button>
+    <div class="msg" id="r-msg"></div>
+  </form>
+
+  <!-- BIG BLUE TELEGRAM BUTTON -->
+  <div class="tg-section">
+    <a class="tg-btn" href="https://t.me/rexshadmanapi" target="_blank" rel="noopener noreferrer">
+      <i class="fa-brands fa-telegram"></i>
+      <span>TELEGRAM</span>
+    </a>
+    <div class="device-note"><i class="fa-solid fa-shield-halved"></i> Unlimited Bots per Device</div>
+  </div>
+
+  <div class="foot-links">
+    <span>QURA XITERS GLORY Engine</span>
+    <a href="/">Live Indexer</a>
+  </div>
+</div>
+
+<script>
+/* Stable installation ID.
+   This is a per-browser installation token, NOT a hardware serial number.
+   Server-side policy must enforce account/device ownership and approval. */
+function getDeviceId(){
+  const KEY = "quraxiters_device_install_id_v2";
+  let id = localStorage.getItem(KEY);
+  if(!id){
+    try{
+      id = (crypto && crypto.randomUUID)
+        ? "KZDEV-" + crypto.randomUUID()
+        : "KZDEV-" + Array.from(crypto.getRandomValues(new Uint8Array(24)))
+            .map(x => x.toString(16).padStart(2,"0")).join("");
+    }catch(_){
+      id = "KZDEV-" + Date.now().toString(36) + "-" +
+        Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+    }
+    localStorage.setItem(KEY, id);
+  }
+  return id;
+}
+
+function switchAuthTab(tab, btn){
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  document.querySelectorAll(".form-pane").forEach(p => p.classList.remove("active"));
+  document.getElementById("pane-" + tab).classList.add("active");
+  document.getElementById("l-msg").className = "msg";
+  document.getElementById("r-msg").className = "msg";
+}
+
+function togglePw(id, btn){
+  const inp = document.getElementById(id);
+  const ic = btn.querySelector("i");
+  if(inp.type === "password"){
+    inp.type = "text";
+    ic.className = "fa-solid fa-eye-slash";
+  } else {
+    inp.type = "password";
+    ic.className = "fa-solid fa-eye";
+  }
+}
+
+async function handleLogin(e){
+  e.preventDefault();
+  const username = document.getElementById("l-user").value.trim();
+  const password = document.getElementById("l-pass").value;
+  const device_id = getDeviceId();
+  const msg = document.getElementById("l-msg");
+  const btn = document.getElementById("l-btn");
+  msg.className = "msg";
+
+  btn.disabled = true;
+  try{
+    const r = await fetch("/api/auth/login", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({username, password, device_id})
+    });
+    const d = await r.json();
+    if(d.ok){
+      msg.className = "msg ok";
+      msg.innerText = "Login successful! Redirecting...";
+      setTimeout(()=> location.href = "/dashboard", 350);
+    } else {
+      msg.className = "msg err";
+      msg.innerText = d.error || "Invalid username or password";
+      btn.disabled = false;
+    }
+  }catch(err){
+    msg.className = "msg err";
+    msg.innerText = "Network error. Please try again.";
+    btn.disabled = false;
+  }
+}
+
+async function handleRegister(e){
+  e.preventDefault();
+  const username = document.getElementById("r-user").value.trim();
+  const password = document.getElementById("r-pass").value;
+  const confirm = document.getElementById("r-confirm").value;
+  const device_id = getDeviceId();
+  const msg = document.getElementById("r-msg");
+  const btn = document.getElementById("r-btn");
+  msg.className = "msg";
+
+
+  if(username.length < 3){
+    msg.className = "msg err";
+    msg.innerText = "Username must be at least 3 characters.";
+    return;
+  }
+  if(password.length < 4){
+    msg.className = "msg err";
+    msg.innerText = "Password must be at least 4 characters.";
+    return;
+  }
+  if(password !== confirm){
+    msg.className = "msg err";
+    msg.innerText = "Passwords do not match.";
+    return;
+  }
+
+  btn.disabled = true;
+  try{
+    const r = await fetch("/api/auth/register", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({username, password, device_id, initial_credits: 12})
+    });
+    const d = await r.json();
+    if(d.ok){
+      msg.className = "msg ok";
+      msg.innerText = "Account created with 12 Credits! Redirecting...";
+      setTimeout(()=> location.href = "/dashboard", 400);
+    } else {
+      msg.className = "msg err";
+      msg.innerText = d.error || "Registration failed";
+      btn.disabled = false;
+    }
+  }catch(err){
+    msg.className = "msg err";
+    msg.innerText = "Network error. Please try again.";
+    btn.disabled = false;
+  }
+}
+
+(async function checkAlreadyLoggedIn(){
+  getDeviceId();
+  try{
+    const r = await fetch("/api/auth/me");
+    const d = await r.json();
+    if(d.ok){
+      location.href = "/dashboard";
+    }
+  }catch(_){}
+})();
+</script>
+</body>
+</html>
